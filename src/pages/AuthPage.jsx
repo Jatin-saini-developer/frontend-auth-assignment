@@ -6,11 +6,11 @@ function AuthPage() {
   const [activeTab, setActiveTab] = useState("login");
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-200">
-      <div className="w-full max-w-md bg-white rounded-lg shadow-md overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center bg-gray-200 px-4">
+      <div className="w-full max-w-md sm:max-w-lg bg-white rounded-lg shadow-md overflow-hidden">
 
         {/* TOP TABS */}
-        <div className="flex bg-gray-300 text-sm font-semibold">
+        <div className="flex bg-gray-300 text-sm sm:text-sm font-semibold">
           <button
             onClick={() => setActiveTab("login")}
             className={`flex-1 py-3 transition
@@ -35,7 +35,7 @@ function AuthPage() {
         </div>
 
         {/* FORM BODY */}
-        <div className="p-6">
+        <div className="p-6 sm:p-6">
           {activeTab === "login" ? <LoginForm /> : <SignupForm />}
         </div>
       </div>

@@ -1,16 +1,62 @@
-# React + Vite
+# 🔐 frontend-auth-assignment – Login & Signup Interface (React + Tailwind)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive authentication interface built using **React (Vite)** and **Tailwind CSS**.  
+This project provides a clean and user-friendly login and signup experience with password and OTP options, form validation, and social login UI.
 
-Currently, two official plugins are available:
+The goal of this project is to demonstrate frontend development best practices including component-based architecture, controlled forms, responsive design, and accessibility.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 🔑 Login Form
+- Email input field
+- Password OR OTP login (toggle switch)
+- Show / hide password functionality
+- Forgot password link
+- Social login buttons (Google, Facebook, Apple, PayPal)
 
-## Expanding the ESLint configuration
+### 📝 Signup Form
+- Email input field
+- Password OR OTP registration (toggle)
+- Get OTP button (UI simulation)
+- Join mailing list checkbox
+- reCAPTCHA UI checkbox
+- Terms and conditions notice
+- Social login section
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## ✅ Form Handling & Validation
+- Controlled form inputs using React state
+- Conditional validation (password vs OTP)
+- Structured form submission handling
+
+---
+
+## 🎨 UI / UX Features
+- Fully responsive layout (mobile, tablet, desktop)
+- Modern authentication card design
+- Segmented toggle buttons
+- Clean spacing and visual hierarchy
+- Interactive input focus styles
+- Hover and transition effects
+
+---
+
+## ♿ Accessibility
+- Semantic HTML elements (`form`, `label`, `button`)
+- Proper label-input associations
+- Keyboard-friendly form interaction
+- Clear error messaging
+
+---
+
+## 🛠 Tech Stack
+
+- **React (Vite)**
+- **Tailwind CSS**
+- **React Icons**
+- JavaScript (ES6+)
+
+---

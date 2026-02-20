@@ -2,31 +2,54 @@ import { useState } from "react";
 import SocialLogin from "./SocialLogin";
 
 function SignUpPage() {
-
-
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
   const [password, setPassword] = useState("");
 
   const [method, setMethod] = useState("otp");
 
+  const [errors, setErrors] = useState({});
+
+  const handleSignUp = (e) => {
+    e.preventDefault();
+    const newErrors = {};
+
+    if (!email.trim()) {
+      newErrors.email = "Email is required";
+    }
+
+    setErrors(newErrors);
+    if (Object.keys(newErrors).length > 0) return;
+
+    console.log("Signup successful");
+    setEmail("");
+    setPassword("");
+    setOtp("");
+  };
+
   return (
-    <form className="space-y-5">
+    <form onSubmit={handleSignUp} className="space-y-5">
       {/* EMAIL */}
       <div>
-        <label className="text-sm font-medium text-gray-600">
+        <label htmlFor="signupEmail" className="text-sm font-medium text-gray-600">
           Email Address *
         </label>
 
-        <input 
-        type="email"
-        value={email}
-        onChange={(e)=> setEmail(e.target.value)}
-        className="w-full mt-1 bg-gray-200 rounded-md px-3 py-3 outline-none" />
+        <input
+          id="signupEmail"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="w-full mt-1 bg-gray-200 rounded-md px-3 py-3 outline-none"
+        />
+
+        {errors.email && (
+          <p className="text-red-500 text-sm mt-1">{errors.email}</p>
+        )}
       </div>
 
       {/* TOGGLE */}
-      <div className="flex items-center gap-3">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
         <div className="flex bg-gray-300 rounded-md overflow-hidden text-sm font-medium">
           <button
             type="button"
@@ -39,7 +62,7 @@ function SignUpPage() {
           </button>
 
           <button
-          type="button"
+            type="button"
             onClick={() => setMethod("password")}
             className={`px-4 py-2 ${
               method === "password" ? "bg-amber-500" : "text-gray-600"
@@ -50,14 +73,17 @@ function SignUpPage() {
         </div>
 
         {method === "otp" ? (
-          <div className="flex-1 flex gap-2 w-full">
+          <div className="flex-1 flex gap-2 ">
             <input
               value={otp}
-              onChange={(e)=> setOtp(e.target.value)}
+              onChange={(e) => setOtp(e.target.value)}
               placeholder="OTP *"
               className="flex-1 bg-gray-200 rounded-md px-3 py-3 outline-none"
             />
-            <button type="button" className="bg-gray-300 px-4 rounded-md text-sm">
+            <button
+              type="button"
+              className="bg-gray-300 px-4 rounded-md text-sm"
+            >
               Get OTP
             </button>
           </div>
@@ -65,7 +91,7 @@ function SignUpPage() {
           <input
             type="password"
             value={password}
-            onChange={(e)=> setPassword(e.target.value)}
+            onChange={(e) => setPassword(e.target.value)}
             placeholder="Password *"
             className="flex-1 bg-gray-200 rounded-md px-3 py-3 outline-none"
           />
@@ -88,7 +114,10 @@ function SignUpPage() {
       </div>
 
       {/* REGISTER */}
-      <button className="w-full bg-amber-500 py-3 rounded-md font-semibold">
+      <button
+        type="submit"
+        className="w-full bg-amber-500 py-3 rounded-md font-semibold"
+      >
         Register
       </button>
 
