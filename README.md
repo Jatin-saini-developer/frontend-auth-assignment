@@ -60,3 +60,11 @@ The goal of this project is to demonstrate frontend development best practices i
 - JavaScript (ES6+)
 
 ---
+
+## 🚀 Getting Started
+```bash
+git clone https://github.com/Jatin-saini-developer/frontend-auth-assignment
+cd frontend-auth-assignment
+npm install
+npm run dev
+```
